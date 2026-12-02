@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>关于我们 - 大连树莓派网络科技有限公司</title>
+    <style>
+        :root {
+            --bg-dark: #060913;
+            --card-bg: rgba(16, 23, 42, 0.65);
+            --border-glow: rgba(56, 189, 248, 0.25);
+            --accent-cyan: #38bdf8;
+            --accent-purple: #818cf8;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; }
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 20% 25%, rgba(129, 140, 248, 0.12) 0%, transparent 45%),
+                radial-gradient(circle at 80% 70%, rgba(56, 189, 248, 0.12) 0%, transparent 45%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            line-height: 1.85;
+        }
+        header {
+            position: sticky; top: 0; z-index: 100;
+            backdrop-filter: blur(12px);
+            background: rgba(6, 9, 19, 0.8);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .nav-container {
+            max-width: 1140px; margin: 0 auto; padding: 1.1rem 1.5rem;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .logo {
+            font-size: 1.25rem; font-weight: 700; letter-spacing: 1px;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+        nav a {
+            color: var(--text-muted); text-decoration: none; margin-left: 2rem;
+            font-size: 0.95rem; transition: color 0.3s;
+        }
+        nav a:hover, nav a.active { color: var(--accent-cyan); }
+
+        main { flex: 1; max-width: 920px; margin: 0 auto; padding: 4rem 1.5rem; width: 100%; }
+        .page-header { text-align: center; margin-bottom: 3.5rem; }
+        .badge {
+            display: inline-block; padding: 0.35rem 1rem; border-radius: 999px;
+            background: rgba(129, 140, 248, 0.12); border: 1px solid rgba(129, 140, 248, 0.3);
+            color: var(--accent-purple); font-size: 0.85rem; margin-bottom: 1rem;
+        }
+        .page-header h1 { font-size: 2.4rem; font-weight: 700; }
+
+        /* 故事篇章卡片 */
+        .story-container { display: flex; flex-direction: column; gap: 1.8rem; }
+        .story-card {
+            background: var(--card-bg); border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px; padding: 2.2rem 2.5rem; backdrop-filter: blur(10px);
+            position: relative;
+        }
+        .story-card::before {
+            content: ""; position: absolute; left: 0; top: 1.8rem; bottom: 1.8rem;
+            width: 3px; border-radius: 3px;
+            background: linear-gradient(180deg, var(--accent-cyan), var(--accent-purple));
+        }
+        .story-label {
+            font-size: 0.85rem; font-weight: 600; color: var(--accent-cyan);
+            letter-spacing: 1px; margin-bottom: 0.6rem; display: block;
+        }
+        .story-card p { color: #e2e8f0; font-size: 1.05rem; text-align: justify; }
+        .highlight-quote {
+            color: var(--accent-cyan); font-weight: 500;
+        }
+
+        footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 2rem 1.5rem; text-align: center; color: var(--text-muted); font-size: 0.9rem;
+        }
+        footer a { color: var(--accent-cyan); text-decoration: none; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">大连树莓派网络科技</a>
+            <nav>
+                <a href="index.html">首页</a>
+                <a href="business.html">核心业务</a>
+                <a href="about.html" class="active">关于我们</a>
+                <a href="contact.html">联系咨询</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <span class="badge">ABOUT US · 我们的故事</span>
+            <h1>一家真实、务实又有点“另类”的草根科技公司</h1>
+        </section>
+
+        <div class="story-container">
+            <article class="story-card">
+                <span class="story-label">01 / 名字的由来</span>
+                <p>大连树莓派网络科技有限公司是一家土生土长的草根公司，其实和英国的树莓派基金会几乎没有联系。公司创建之初，只因工商核名原因，各种提前想好的心仪名字都未能获批；恰巧当时手头刚买了一块树莓派开发板，便随性起名“树莓派网络科技有限公司”，没想到反倒顺利通过了审核——就这样，大连树莓派网络科技正式诞生了。</p>
+            </article>
+
+            <article class="story-card">
+                <span class="story-label">02 / 生存的底色</span>
+                <p>公司虽小，但始终勤勤恳恳，坚持在法治框架内踏踏实实做一点实事。就像绝大多数创业公司一样，我们在不同的行业与领域里探索耕耘，做一点事、赚一点钱，努力养家糊口，偶尔也会经历“饿肚子”的艰难时刻，但从未停下向前的脚步。</p>
+            </article>
+
+            <article class="story-card">
+                <span class="story-label">03 / 跨界的哲学</span>
+                <p>公司虽小，骨子里却也带着几分技术人的“自负”。我们做的许多事情，往往是超越传统行业边界的尝试——就像“犯错”一样，有时把一件事推演到极致，未必就是错的。<span class="highlight-quote">就像谈论水温一样，别人习惯说 45 度，我们偏要跳出常规维度，去探讨 145 度、245 度甚至 545 度的可能，就像通信里的 QAM（正交幅度调制）一样，在多维相位与幅度的交织中寻找新的信息容量。</span></p>
+            </article>
+
+            <article class="story-card">
+                <span class="story-label">04 / 初心与远方</span>
+                <p>未来，公司将继续致力于基础物理、数学的应用与研究，也真诚愿意广交天下朋友，一起做些有意思、有价值的事情。扎根滨城，心怀热忱，愿大连树莓派能为东北振兴贡献一份属于自己的微薄力量。</p>
+            </article>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 大连树莓派网络科技有限公司 版权所有 | 联系邮箱：<a href="mailto:123@wangyaohua.com">123@wangyaohua.com</a></p>
+    </footer>
+</body>
+</html>

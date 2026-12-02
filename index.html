@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大连树莓派网络科技有限公司 - 首页</title>
+    <style>
+        :root {
+            --bg-dark: #060913;
+            --card-bg: rgba(16, 23, 42, 0.65);
+            --border-glow: rgba(56, 189, 248, 0.25);
+            --accent-cyan: #38bdf8;
+            --accent-purple: #818cf8;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; }
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 80% 70%, rgba(129, 140, 248, 0.14) 0%, transparent 45%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            line-height: 1.7;
+        }
+
+        /* 导航栏 */
+        header {
+            position: sticky; top: 0; z-index: 100;
+            backdrop-filter: blur(12px);
+            background: rgba(6, 9, 19, 0.8);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .nav-container {
+            max-width: 1140px; margin: 0 auto; padding: 1.1rem 1.5rem;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .logo {
+            font-size: 1.25rem; font-weight: 700; letter-spacing: 1px;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+        nav a {
+            color: var(--text-muted); text-decoration: none; margin-left: 2rem;
+            font-size: 0.95rem; transition: color 0.3s;
+        }
+        nav a:hover, nav a.active { color: var(--accent-cyan); }
+
+        /* 主体容器 */
+        main { flex: 1; max-width: 1140px; margin: 0 auto; padding: 0 1.5rem; width: 100%; }
+
+        /* Hero 首屏视觉区 */
+        .hero {
+            text-align: center;
+            padding: 6rem 1rem 5rem;
+        }
+        .badge {
+            display: inline-block; padding: 0.4rem 1.1rem; border-radius: 999px;
+            background: rgba(56, 189, 248, 0.1); border: 1px solid var(--border-glow);
+            color: var(--accent-cyan); font-size: 0.85rem; letter-spacing: 1px; margin-bottom: 1.5rem;
+        }
+        .hero h1 {
+            font-size: 3rem; font-weight: 800; line-height: 1.25; margin-bottom: 1.5rem;
+            background: linear-gradient(90deg, #ffffff 20%, var(--accent-cyan) 60%, var(--accent-purple) 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .hero p {
+            color: var(--text-muted); font-size: 1.12rem; max-width: 720px; margin: 0 auto 2.5rem;
+        }
+        .hero-actions {
+            display: flex; justify-content: center; gap: 1.2rem; flex-wrap: wrap;
+        }
+        .btn-primary {
+            padding: 0.85rem 2.2rem; border-radius: 10px; font-weight: 600; font-size: 1rem;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+            color: #060913; text-decoration: none; transition: opacity 0.3s, transform 0.2s;
+        }
+        .btn-primary:hover { opacity: 0.9; transform: translateY(-2px); }
+        .btn-secondary {
+            padding: 0.85rem 2.2rem; border-radius: 10px; font-weight: 500; font-size: 1rem;
+            background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.15);
+            color: var(--text-main); text-decoration: none; transition: all 0.3s;
+        }
+        .btn-secondary:hover { border-color: var(--accent-cyan); color: var(--accent-cyan); transform: translateY(-2px); }
+
+        /* 首页三大核心入口卡片（点击直接跳转对应新页面） */
+        .quick-nav-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.8rem; margin-bottom: 5rem;
+        }
+        .nav-card {
+            display: flex; flex-direction: column; justify-content: space-between;
+            background: var(--card-bg); border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 18px; padding: 2.2rem; backdrop-filter: blur(10px);
+            text-decoration: none; color: inherit; transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+        }
+        .nav-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--border-glow);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+        }
+        .nav-card-top .icon {
+            font-size: 1.8rem; margin-bottom: 1.2rem; display: inline-block;
+        }
+        .nav-card h2 { font-size: 1.35rem; color: #fff; margin-bottom: 0.8rem; }
+        .nav-card p { color: var(--text-muted); font-size: 0.96rem; margin-bottom: 1.5rem; }
+        .card-link-hint {
+            color: var(--accent-cyan); font-size: 0.9rem; font-weight: 600;
+            display: inline-flex; align-items: center; gap: 0.4rem;
+        }
+
+        /* 页脚 */
+        footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 2rem 1.5rem; text-align: center; color: var(--text-muted); font-size: 0.9rem;
+        }
+        footer a { color: var(--accent-cyan); text-decoration: none; }
+
+        @media (max-width: 640px) {
+            .hero h1 { font-size: 2.1rem; }
+            nav a { margin-left: 1.1rem; font-size: 0.88rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">大连树莓派网络科技</a>
+            <nav>
+                <a href="index.html" class="active">首页</a>
+                <a href="business.html">核心业务</a>
+                <a href="about.html">关于我们</a>
+                <a href="contact.html">联系咨询</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <span class="badge">DALIAN RASPBERRY PI NETWORK TECH</span>
+            <h1>以数理为基石 · 探索超越边界的技术创新</h1>
+            <p>大连树莓派网络科技有限公司专注于深度技术咨询与现代技术服务，立足基础物理与数学研究，用务实与奇思推动前沿技术落地。</p>
+            <div class="hero-actions">
+                <a href="business.html" class="btn-primary">探索核心业务</a>
+                <a href="contact.html" class="btn-secondary">联系咨询我们</a>
+            </div>
+        </section>
+
+        <section class="quick-nav-grid">
+            <a href="business.html" class="nav-card">
+                <div class="nav-card-top">
+                    <span class="icon">🚀</span>
+                    <h2>核心业务与专利创新</h2>
+                    <p>以技术咨询和现代技术服务为主线，坚持原始创新导向，核心团队近年来积累多项国家发明专利。</p>
+                </div>
+                <span class="card-link-hint">查看业务详情 →</span>
+            </a>
+
+            <a href="about.html" class="nav-card">
+                <div class="nav-card-top">
+                    <span class="icon">🧭</span>
+                    <h2>关于树莓派网络科技</h2>
+                    <p>一家扎根大连的草根科技公司，勤恳务实、敢于跨界，致力于基础物理与数学应用，助力东北振兴。</p>
+                </div>
+                <span class="card-link-hint">了解我们的故事 →</span>
+            </a>
+
+            <a href="contact.html" class="nav-card">
+                <div class="nav-card-top">
+                    <span class="icon">✉️</span>
+                    <h2>海内存知己，天涯若比邻</h2>
+                    <p>欢迎各界朋友探讨技术难题、洽谈项目合作，随时通过邮件与我们建立连接。</p>
+                </div>
+                <span class="card-link-hint">获取联系方式 →</span>
+            </a>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 大连树莓派网络科技有限公司 版权所有 | 联系邮箱：<a href="mailto:123@wangyaohua.com">123@wangyaohua.com</a></p>
+    </footer>
+</body>
+</html>

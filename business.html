@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>核心业务 - 大连树莓派网络科技有限公司</title>
+    <style>
+        :root {
+            --bg-dark: #060913;
+            --card-bg: rgba(16, 23, 42, 0.65);
+            --border-glow: rgba(56, 189, 248, 0.25);
+            --accent-cyan: #38bdf8;
+            --accent-purple: #818cf8;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; }
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 85% 75%, rgba(129, 140, 248, 0.12) 0%, transparent 45%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            line-height: 1.7;
+        }
+        /* 导航栏 */
+        header {
+            position: sticky; top: 0; z-index: 100;
+            backdrop-filter: blur(12px);
+            background: rgba(6, 9, 19, 0.8);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .nav-container {
+            max-width: 1140px; margin: 0 auto; padding: 1.1rem 1.5rem;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .logo {
+            font-size: 1.25rem; font-weight: 700; letter-spacing: 1px;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+        nav a {
+            color: var(--text-muted); text-decoration: none; margin-left: 2rem;
+            font-size: 0.95rem; transition: color 0.3s;
+        }
+        nav a:hover, nav a.active { color: var(--accent-cyan); }
+
+        /* 主体内容 */
+        main { flex: 1; max-width: 1140px; margin: 0 auto; padding: 4rem 1.5rem; width: 100%; }
+        .page-header { text-align: center; margin-bottom: 4rem; }
+        .badge {
+            display: inline-block; padding: 0.35rem 1rem; border-radius: 999px;
+            background: rgba(56, 189, 248, 0.1); border: 1px solid var(--border-glow);
+            color: var(--accent-cyan); font-size: 0.85rem; margin-bottom: 1rem;
+        }
+        .page-header h1 { font-size: 2.5rem; font-weight: 700; margin-bottom: 1rem; }
+        .page-header p { color: var(--text-muted); max-width: 680px; margin: 0 auto; font-size: 1.05rem; }
+
+        /* 核心业务双主线 */
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; margin-bottom: 3rem; }
+        .card {
+            background: var(--card-bg); border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px; padding: 2.2rem; backdrop-filter: blur(10px);
+            transition: transform 0.3s, border-color 0.3s;
+        }
+        .card:hover { transform: translateY(-5px); border-color: var(--border-glow); }
+        .card-icon {
+            width: 48px; height: 48px; border-radius: 12px;
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(129, 140, 248, 0.2));
+            display: flex; align-items: center; justify-content: center;
+            color: var(--accent-cyan); font-size: 1.5rem; margin-bottom: 1.5rem;
+        }
+        .card h2 { font-size: 1.4rem; margin-bottom: 1rem; color: #fff; }
+        .card p { color: var(--text-muted); font-size: 0.98rem; margin-bottom: 1.2rem; }
+        .tag-list { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+        .tag {
+            font-size: 0.82rem; padding: 0.25rem 0.75rem; border-radius: 6px;
+            background: rgba(255, 255, 255, 0.05); color: #cbd5e1;
+        }
+
+        /* 创新与专利模块 */
+        .patent-banner {
+            background: linear-gradient(135deg, rgba(16, 23, 42, 0.9), rgba(30, 41, 59, 0.7));
+            border: 1px solid var(--border-glow); border-radius: 16px;
+            padding: 2.8rem; position: relative; overflow: hidden;
+        }
+        .patent-banner h3 {
+            font-size: 1.6rem; margin-bottom: 1rem;
+            background: linear-gradient(90deg, #fff, var(--accent-cyan));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .patent-banner p { color: #cbd5e1; max-width: 820px; font-size: 1.02rem; }
+        .highlights {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem; margin-top: 2rem; padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .highlight-item strong { display: block; font-size: 1.3rem; color: var(--accent-cyan); margin-bottom: 0.3rem; }
+        .highlight-item span { font-size: 0.9rem; color: var(--text-muted); }
+
+        /* 页脚 */
+        footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 2rem 1.5rem; text-align: center; color: var(--text-muted); font-size: 0.9rem;
+        }
+        footer a { color: var(--accent-cyan); text-decoration: none; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">大连树莓派网络科技</a>
+            <nav>
+                <a href="index.html">首页</a>
+                <a href="business.html" class="active">核心业务</a>
+                <a href="about.html">关于我们</a>
+                <a href="contact.html">联系咨询</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <span class="badge">CORE BUSINESS & INNOVATION</span>
+            <h1>技术咨询与现代技术服务</h1>
+            <p>坚持以技术创新为第一驱动力，立足底层逻辑重构，为企业与科研机构提供跨界融合的前沿技术解决方案。</p>
+        </section>
+
+        <section class="grid-2">
+            <div class="card">
+                <div class="card-icon">⚡</div>
+                <h2>深度技术咨询</h2>
+                <p>面向复杂工程难题与前沿交叉领域，提供从原理推演、系统架构设计到可行性验证的全周期技术顾问服务。打破常规思维定式，帮客户在技术路线抉择中寻找最优解与破局点。</p>
+                <div class="tag-list">
+                    <span class="tag">系统架构规划</span>
+                    <span class="tag">通信与信号算法顾问</span>
+                    <span class="tag">跨学科技术攻关</span>
+                    <span class="tag">研发路径诊断</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🛠️</div>
+                <h2>现代技术服务</h2>
+                <p>将数理模型与工程实践紧密结合，提供定制化软件研发、软硬件协同原型设计、实验仿真及技术落地支持，助力传统业务实现高效率、低成本的数字化与智能化跃迁。</p>
+                <div class="tag-list">
+                    <span class="tag">定制化系统开发</span>
+                    <span class="tag">原型验证与仿真</span>
+                    <span class="tag">底层性能优化</span>
+                    <span class="tag">全流程技术托管</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="patent-banner">
+            <h3>以创新为导向 · 核心团队多项发明专利积淀</h3>
+            <p>我们始终认为，真正的技术服务不能止步于代码的搬运，而应源于对基础科学的敬畏与持续的原始创新。近年来，公司核心成员围绕通信调制、底层算法、物理应用及工程方法等方向潜心钻研，已斩获并积累了<strong>多项国家发明专利</strong>，持续将实验室里的灵感转化为可落地的生产力。</p>
+            <div class="highlights">
+                <div class="highlight-item">
+                    <strong>双轮驱动</strong>
+                    <span>技术咨询 + 现代技术服务</span>
+                </div>
+                <div class="highlight-item">
+                    <strong>原始创新</strong>
+                    <span>核心成员持有多项发明专利</span>
+                </div>
+                <div class="highlight-item">
+                    <strong>跨界融合</strong>
+                    <span>基础数理与工程实践深度结合</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 大连树莓派网络科技有限公司 版权所有 | 联系邮箱：<a href="mailto:123@wangyaohua.com">123@wangyaohua.com</a></p>
+    </footer>
+</body>
+</html>
