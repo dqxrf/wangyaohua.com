@@ -1,146 +1,71 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>联系咨询 - 大连树莓派网络科技有限公司</title>
-    <style>
-        :root {
-            --bg-dark: #060913;
-            --card-bg: rgba(16, 23, 42, 0.65);
-            --border-glow: rgba(56, 189, 248, 0.3);
-            --accent-cyan: #38bdf8;
-            --accent-purple: #818cf8;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; }
-        body {
-            background-color: var(--bg-dark);
-            background-image: 
-                radial-gradient(circle at 50% 35%, rgba(56, 189, 248, 0.14) 0%, transparent 50%),
-                radial-gradient(circle at 80% 80%, rgba(129, 140, 248, 0.12) 0%, transparent 45%);
-            color: var(--text-main);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-        header {
-            position: sticky; top: 0; z-index: 100;
-            backdrop-filter: blur(12px);
-            background: rgba(6, 9, 19, 0.8);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-        }
-        .nav-container {
-            max-width: 1140px; margin: 0 auto; padding: 1.1rem 1.5rem;
-            display: flex; justify-content: space-between; align-items: center;
-        }
-        .logo {
-            font-size: 1.25rem; font-weight: 700; letter-spacing: 1px;
-            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-            text-decoration: none;
-        }
-        nav a {
-            color: var(--text-muted); text-decoration: none; margin-left: 2rem;
-            font-size: 0.95rem; transition: color 0.3s;
-        }
-        nav a:hover, nav a.active { color: var(--accent-cyan); }
-
-        /* 居中主视觉区 */
-        main {
-            flex: 1; display: flex; align-items: center; justify-content: center;
-            padding: 4rem 1.5rem;
-        }
-        .contact-box {
-            max-width: 680px; width: 100%; text-align: center;
-            background: var(--card-bg); border: 1px solid var(--border-glow);
-            border-radius: 24px; padding: 4rem 2.5rem; backdrop-filter: blur(14px);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
-        }
-        .badge {
-            display: inline-block; padding: 0.35rem 1rem; border-radius: 999px;
-            background: rgba(56, 189, 248, 0.1); border: 1px solid var(--border-glow);
-            color: var(--accent-cyan); font-size: 0.85rem; margin-bottom: 1.5rem;
-        }
-        .poem-title {
-            font-size: 2.3rem; font-weight: 700; letter-spacing: 3px; margin-bottom: 1.2rem;
-            background: linear-gradient(90deg, #ffffff, var(--accent-cyan), var(--accent-purple));
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-        }
-        .sub-desc {
-            color: var(--text-muted); font-size: 1.05rem; margin-bottom: 2.8rem; line-height: 1.7;
-        }
-        .email-card {
-            display: inline-flex; flex-direction: column; align-items: center; gap: 1rem;
-            background: rgba(6, 9, 19, 0.6); border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 16px; padding: 1.8rem 2.5rem; width: 100%; max-width: 440px;
-        }
-        .email-label { font-size: 0.85rem; color: var(--text-muted); letter-spacing: 1px; }
-        .email-address {
-            font-size: 1.45rem; font-weight: 600; color: var(--accent-cyan);
-            text-decoration: none; letter-spacing: 0.5px; transition: opacity 0.2s;
-        }
-        .email-address:hover { opacity: 0.85; }
-        .copy-btn {
-            margin-top: 0.3rem; padding: 0.5rem 1.4rem; border-radius: 8px;
-            background: rgba(56, 189, 248, 0.15); border: 1px solid var(--border-glow);
-            color: #fff; font-size: 0.9rem; cursor: pointer; transition: all 0.25s;
-        }
-        .copy-btn:hover { background: var(--accent-cyan); color: #060913; font-weight: 600; }
-
-        footer {
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
-            padding: 2rem 1.5rem; text-align: center; color: var(--text-muted); font-size: 0.9rem;
-        }
-        footer a { color: var(--accent-cyan); text-decoration: none; }
-
-        @media (max-width: 480px) {
-            .poem-title { font-size: 1.75rem; letter-spacing: 1.5px; }
-            .email-address { font-size: 1.2rem; }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>联系咨询 - 大连树莓派网络科技有限公司</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    <header>
-        <div class="nav-container">
-            <a href="index.html" class="logo">大连树莓派网络科技</a>
-            <nav>
-                <a href="index.html">首页</a>
-                <a href="business.html">核心业务</a>
-                <a href="about.html">关于我们</a>
-                <a href="contact.html" class="active">联系咨询</a>
-            </nav>
+
+  <header>
+    <div class="container nav-wrap">
+      <a href="index.html" class="logo">大连<span>树莓派</span>网络科技</a>
+      <nav>
+        <ul>
+          <li><a href="index.html">首页</a></li>
+          <li><a href="services.html">核心业务</a></li>
+          <li><a href="about.html">关于我们</a></li>
+          <li><a href="contact.html" class="active">联系咨询</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-header">
+    <div class="container">
+      <div class="en-badge">CONTACT US</div>
+      <h1>海内存知己，天涯若比邻</h1>
+      <p class="subtitle">
+        无论是技术咨询、项目合作，还是探讨基础数理与跨界奇思，欢迎随时通过邮件与我们取得联系。
+      </p>
+    </div>
+  </section>
+
+  <main>
+    <div class="container">
+      <div class="contact-box">
+        <div class="card-icon" style="margin: 0 auto 18px;">✉</div>
+        <h2>欢迎来信交流</h2>
+        <p>我们会在收到邮件后第一时间与您取得联系</p>
+
+        <div class="email-display">
+          <div class="email-label">官方联系邮箱</div>
+          <div class="email-address" id="emailText">123@wangyaohua.com</div>
         </div>
-    </header>
 
-    <main>
-        <div class="contact-box">
-            <span class="badge">CONTACT US</span>
-            <h1 class="poem-title">海内存知己，天涯若比邻</h1>
-            <p class="sub-desc">无论是技术咨询、项目合作，还是探讨基础数理与跨界奇思，<br>欢迎随时通过邮件与我们取得联系。</p>
+        <button type="button" class="btn btn-primary" onclick="copyEmail()">点击复制邮箱地址</button>
+        <div class="copy-tip" id="copyTip"></div>
+      </div>
+    </div>
+  </main>
 
-            <div class="email-card">
-                <span class="email-label">官方联系邮箱</span>
-                <a href="mailto:123@wangyaohua.com" class="email-address" id="emailText">123@wangyaohua.com</a>
-                <button class="copy-btn" onclick="copyEmail()" id="copyBtn">点击复制邮箱地址</button>
-            </div>
-        </div>
-    </main>
+  <footer>
+    <div class="container">
+      © 2026 大连树莓派网络科技有限公司 版权所有 | 联系邮箱：<a href="mailto:123@wangyaohua.com">123@wangyaohua.com</a>
+    </div>
+  </footer>
 
-    <footer>
-        <p>© 2026 大连树莓派网络科技有限公司 版权所有 | 联系邮箱：<a href="mailto:123@wangyaohua.com">123@wangyaohua.com</a></p>
-    </footer>
+  <script>
+    function copyEmail() {
+      const email = document.getElementById("emailText").innerText;
+      navigator.clipboard.writeText(email).then(() => {
+        const tip = document.getElementById("copyTip");
+        tip.innerText = "✓ 邮箱地址已复制到剪贴板！";
+        setTimeout(() => { tip.innerText = ""; }, 3000);
+      });
+    }
+  </script>
 
-    <script>
-        function copyEmail() {
-            const email = document.getElementById('emailText').innerText;
-            navigator.clipboard.writeText(email).then(() => {
-                const btn = document.getElementById('copyBtn');
-                btn.innerText = '已复制：123@wangyaohua.com';
-                setTimeout(() => { btn.innerText = '点击复制邮箱地址'; }, 2500);
-            });
-        }
-    </script>
 </body>
 </html>
